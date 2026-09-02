@@ -57,8 +57,8 @@ class Waveguide:
         self.dy2 = 0.5 * self.dy  
 
         # Initialize the device to air
-        self.ER2 = self.rib_n1**2 * np.ones((self.Nx2, self.Ny2))
-        self.UR2 = np.ones((self.Nx2, self.Ny2))
+        self.ER2 = self.rib_n1**2 * np.ones((self.Ny2, self.Nx2))
+        self.UR2 = np.ones((self.Ny2, self.Nx2))
 
         # Calculate the position indices
         # nx1 - distance between the left boundary and left edge of waveguide.
@@ -81,13 +81,13 @@ class Waveguide:
         self.ER2[int(self.ny5 - 1) : int(self.Ny2), :] = self.rib_n3**2
 
         # Extract now the material tensors - see the UPML2D design
-        self.ERxx = self.ER2[1:int(self.Nx2):2, 0:int(self.Ny2):2]
-        self.ERyy = self.ER2[0:int(self.Nx2):2, 1:int(self.Ny2):2]
-        self.ERzz = self.ER2[0:int(self.Nx2):2, 0:int(self.Ny2):2]
+        self.ERxx = self.ER2[1:int(self.Ny2):2, 0:int(self.Nx2):2]
+        self.ERyy = self.ER2[0:int(self.Ny2):2, 1:int(self.Nx2):2]
+        self.ERzz = self.ER2[0:int(self.Ny2):2, 0:int(self.Nx2):2]
 
-        self.URxx = self.UR2[0:self.Nx2:2, 1:self.Ny2:2]
-        self.URyy = self.UR2[1:self.Nx2:2, 0:self.Ny2:2]
-        self.URzz = self.UR2[1:self.Nx2:2, 1:self.Ny2:2]
+        self.URxx = self.UR2[0:self.Ny2:2, 1:self.Nx2:2]
+        self.URyy = self.UR2[1:self.Ny2:2, 0:self.Nx2:2]
+        self.URzz = self.UR2[1:self.Ny2:2, 1:self.Nx2:2]
 
 waveguide = Waveguide()
 print(waveguide.ERzz.shape)

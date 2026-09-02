@@ -24,12 +24,12 @@ ERXX, URXX, ERYY, URYY, ERZZ, URZZ = waveguide.ERxx, waveguide.URxx, waveguide.E
 # Transform all of the ER and UR (95 x 98 matrices) into (9130 x 9130) matrices
 # IMPORTANT: Use the sparse matrix representation instead of the dense numpy representation
 # to avoid crushing the PC
-ERXX = diags(ERXX.ravel(), 0) 
-ERYY = diags(ERYY.ravel(), 0) 
-ERZZ = diags(ERZZ.ravel(), 0) 
-URXX = diags(URXX.ravel(), 0) 
-URYY = diags(URYY.ravel(), 0) 
-URZZ = diags(URZZ.ravel(), 0) 
+ERXX = diags(ERXX.ravel(order = 'F'), 0) 
+ERYY = diags(ERYY.ravel(order = 'F'), 0) 
+ERZZ = diags(ERZZ.ravel(order = 'F'), 0) 
+URXX = diags(URXX.ravel(order = 'F'), 0) 
+URYY = diags(URYY.ravel(order = 'F'), 0) 
+URZZ = diags(URZZ.ravel(order = 'F'), 0) 
 
 # Inverse of the ERZZ and URzz tensors
 inv_ERzz = diags(1.0 / ERZZ.diagonal(), 0) 
@@ -37,6 +37,10 @@ inv_URzz = diags(1.0 / URZZ.diagonal(), 0)
 
 # Number of grid points
 M = waveguide.Nx * waveguide.Ny
+
+print(ERZZ.shape)
+print(DEX.shape)
+print(DEY.shape)
 
 # Eigenvlaue equation for the modes - create the PQ matrices
 # P matrix elements - each of them an M x M matrix and using
@@ -60,6 +64,6 @@ PQ = P @ Q
 print("Start the eigenvalue equation:\n")
 
 # Work now on the eigenvalue equation
-eigvals, eigvecs = eigs(PQ, k=18, sigma = (-1) * waveguide.rib_n2**2, which = 'LM')
+eigvals, eigvecs = eigs(PQ, k=8, sigma = (-1) * waveguide.rib_n2**2, which = 'LM')
 
 np.savez("Eigenmodes.npz", eigenvalues=eigvals, eigenvectors=eigvecs)

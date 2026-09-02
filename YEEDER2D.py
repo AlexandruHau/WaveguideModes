@@ -20,15 +20,15 @@ class YEEDER2D:
         
         # Now implement the diagonals for the y operators - 
         # the main diagonal and the one at distance N
-        self.second_diags_y = np.ones(M- Ny)
+        self.second_diags_y = np.ones(M- Nx)
 
         # Create the required lists and differential operators for Ex
         self.diagonals_e_x = [self.main_diags, self.second_diags_x]
-        self.Diff_e_x = k0 * diags(self.diagonals_e_x, [0, 1]) * dx
+        self.Diff_e_x = diags(self.diagonals_e_x, [0, 1]) * k0 / dx
 
         # Create the required lists and differential operators for Ey
         self.diagonals_e_y = [self.main_diags, self.second_diags_y]
-        self.Diff_e_y = k0 * diags(self.diagonals_e_y, [0, Ny]) * dy
+        self.Diff_e_y = diags(self.diagonals_e_y, [0, Ny]) * k0 / dy
 
         # The H operators are the complex conjugates of the E operators
         self.Diff_h_x = -self.Diff_e_x.T
